@@ -1,0 +1,18 @@
+.nav-controls {
+    display: flex;
+    gap: 5px;
+}
+
+button.mat-mdc-icon-button.active-link {
+    color: #fff;
+    background: #d94436;
+    /* Red-Orange active state */
+    border: 1px solid #a33;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+button.mat-mdc-icon-button {
+    color: #f0b87a;
+    /* Cream/Amber inactive */
+    border: 1px solid transparent;
+}

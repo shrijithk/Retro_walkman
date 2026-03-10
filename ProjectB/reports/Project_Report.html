@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Report: Retro Walkman</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h1 {
+            color: #222;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            margin-top: 30px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+            color: #222;
+        }
+
+        h3 {
+            color: #444;
+        }
+
+        .header-info {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        .header-info p {
+            margin: 5px 0;
+            font-weight: bold;
+        }
+
+        .header-info span {
+            font-weight: normal;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin: 20px 0 5px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: block;
+        }
+
+        .figure-caption {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .report-section {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header-info">
+        <p>Project Title: <span>Retro Walkman (Digital Audio Player and Archive System using Angular and
+                TypeScript)</span></p>
+        <p>Course: <span>BTOE461T5P – Advanced JavaScript Frontend Frameworks</span></p>
+        <p>Team Members: <span>[Insert Names Here]</span></p>
+    </div>
+
+    <h1>PROJECT REPORT: Retro Walkman (LINV86)</h1>
+
+    <div class="report-section">
+        <h2>1. Introduction</h2>
+        <p>For this assignment, our team developed <strong>Retro Walkman (LINV86)</strong>, a Single Page Application
+            (SPA) designed to serve as a digital audio player and nostalgic physical media archive. Our primary
+            objective was to explore the intersection of cutting-edge frontend architecture—specifically the new
+            features in Angular 19—with a nostalgic, "retro-futurist" aesthetic. We wanted to build something that felt
+            like a technological artifact from the late 80s or early 90s but performed like a modern progressive web
+            app.</p>
+    </div>
+
+    <div class="report-section">
+        <h2>2. Design Philosophy: Analog Soul, Digital Afterlife</h2>
+        <p>The most distinct feature of Retro Walkman is its visual identity. We collectively decided to move away from
+            the clean, white minimalism that dominates modern web apps. Instead, we adopted a skeuomorphic and brutalist
+            UI approach.</p>
+        <ul>
+            <li><strong>Color Palette:</strong> We utilized a high-contrast vintage scheme—silver and cream backgrounds
+                mapping to the plastic casing, with dark mechanical accents. This mimics the physical aesthetic of early
+                portable cassette players and old terminal interfaces.</li>
+            <li><strong>Typography:</strong> The font choice is monospaced block lettering, reinforcing the feeling of
+                interacting with an LCD screen or an old digital display on a physical device.</li>
+            <li><strong>Layout:</strong> The interface uses a split-panel view, where the left side acts as the
+                interactive digital LCD "screen" to browse the archive, while the right side serves as the mechanical
+                "playback deck" with physical buttons and a volume slider.</li>
+        </ul>
+        <p>The application frames the site not just as an audio player, but as a preservation effort—giving the user a
+            narrative context for our design choices.</p>
+    </div>
+
+    <div class="report-section">
+        <h2>3. Technical Implementation: Angular Architecture and Mock Backend</h2>
+        <p>On the technical side, we utilized Angular 19, specifically focusing on reactive state management and modern
+            web APIs. This represents a shift toward highly decoupled, component-based design.</p>
+        <p>The most practical application of this was in the Global Audio State logic:</p>
+        <ul>
+            <li>We implemented an <code>AudioService</code> that holds the reactive state for the current playlist and
+                the active audio tracks, removing the need for deeply nested component bindings.</li>
+            <li>The "Visualizer" in the physical deck view utilizes the <code>ResizeObserver</code> and Canvas API. It
+                reacts instantly to the playback state, drawing dynamic waveforms when the audio is playing, efficiently
+                decoupling visual animations from costly Angular change detection cycles.</li>
+            <li>The application communicates with a simulated backend via <code>json-server</code> (port 3000),
+                successfully demonstrating HTTP integration for dynamic data loading (fetching tracks and cassettes).
+            </li>
+        </ul>
+    </div>
+
+    <div class="report-section">
+        <h2>4. User Journey Walkthrough</h2>
+        <p>To demonstrate the application flow, we designed the user journey to feel like physically browsing through an
+            analog tape collection.</p>
+
+        <h3>Step 1: The Archive (Landing)</h3>
+        <p>The user lands on the main "SONGS" section. The interface defaults to the "CASSETTES" tab. This page
+            functions as the main catalog where users can select curated tape collections.</p>
+
+        <img src="screenshots/cassettes_tab.png" alt="Cassettes Tab View">
+        <p class="figure-caption">Figure 1: The main cassette archive featuring a toggleable tab navigation system.</p>
+
+        <h3>Step 2: Track Selection</h3>
+        <p>If a user is looking specifically for individual audio media, they switch to the "TRACKS" tab. Clicking on
+            the info icon of an item, such as "Heart-Shaped Box", triggers an isolated 'Details' modal popup. This view
+            displays specific track metadata (Artist, Album, Duration, Genre, Cover Art).</p>
+
+        <img src="screenshots/track_details.png" alt="Track Details Modal View">
+        <p class="figure-caption">Figure 2: The TRACKS tab displaying song lists and the detailed modal popup for a
+            specific audio track.</p>
+
+        <h3>Step 3: Playback</h3>
+        <p>Selecting a track loads it into the mechanical deck on the right panel. The LCD section displays "INSERT
+            CASSETTE" initially, but updates to show playback status when music is loaded. The "Play", "Fast Forward",
+            and "Rewind" buttons simulate physical interactions, controlling the audio state dynamically.</p>
+    </div>
+
+    <div class="report-section">
+        <h2>5. Future Development</h2>
+        <p>While our core functionality is stable, we have identified two key areas for the next iteration:</p>
+        <ul>
+            <li><strong>Asset Optimization:</strong> Currently, we are serving audio tracks and cover images locally. We
+                plan to migrate these to a cloud storage solution (like AWS S3 or Firebase Storage) to improve load
+                times and reduce the total bundle size significantly.</li>
+            <li><strong>Database Expansion:</strong> The current media collection is a static JSON mock server. Our next
+                step is connecting this to a real backend (Node.js/Express) to allow for dynamic inventory processing,
+                user registration, and a functional "Favorite" saving system.</li>
+        </ul>
+
+        <p><strong>Link 1 :</strong> <a href="https://github.com/placeholder-user/retro-walkman"
+                target="_blank">https://github.com/placeholder-user/retro-walkman</a></p>
+    </div>
+
+</body>
+
+</html>

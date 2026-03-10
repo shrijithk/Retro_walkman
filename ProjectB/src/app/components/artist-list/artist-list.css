@@ -1,0 +1,132 @@
+:host {
+    display: block;
+    height: 100%;
+    overflow-y: auto;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 20px;
+}
+
+/* Phonebook Container */
+.phonebook-container {
+    max-width: 900px;
+    margin: 0 auto;
+    border: 2px solid var(--text-primary);
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    border-radius: 8px;
+}
+
+.directory-header {
+    text-align: center;
+    border-bottom: 2px solid var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+}
+
+h1 {
+    font-weight: 900;
+    margin: 0;
+    font-size: 2.5em;
+    letter-spacing: 2px;
+    color: var(--text-primary);
+    text-shadow: 2px 2px 0 var(--text-accent);
+}
+
+.district {
+    font-size: 0.9em;
+    font-weight: bold;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 5px;
+    color: var(--stripe-yellow);
+    letter-spacing: 4px;
+}
+
+/* Grid Layout */
+.directory-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.grid-header {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 3fr 0.5fr;
+    padding: 10px;
+    border-bottom: 1px dashed var(--text-primary);
+    font-weight: bold;
+    color: var(--text-accent);
+    text-transform: uppercase;
+}
+
+.directory-item {
+    display: grid;
+    grid-template-columns: 2fr 1.5fr 3fr 0.5fr;
+    padding: 12px 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    align-items: center;
+}
+
+.directory-item:hover {
+    background: var(--btn-highlight);
+    transform: translateX(5px);
+    border-left: 2px solid var(--stripe-red);
+}
+
+.col-name {
+    font-weight: bold;
+    color: var(--text-primary);
+    font-size: 1.1em;
+}
+
+.col-genre {
+    color: #ccc;
+    font-size: 0.9em;
+}
+
+.col-bio {
+    color: #888;
+    font-size: 0.85em;
+    font-style: italic;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.col-page {
+    text-align: right;
+    color: var(--stripe-yellow);
+    font-weight: bold;
+}
+
+.directory-footer {
+    margin-top: 30px;
+    border-top: 1px solid var(--text-primary);
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-primary);
+    font-size: 0.8em;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+
+    .grid-header,
+    .directory-item {
+        grid-template-columns: 1fr 0.5fr;
+    }
+
+    .col-genre,
+    .col-bio {
+        display: none;
+    }
+
+    .grid-header span:nth-child(2),
+    .grid-header span:nth-child(3) {
+        display: none;
+    }
+}

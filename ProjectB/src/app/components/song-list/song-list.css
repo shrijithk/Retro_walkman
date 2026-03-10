@@ -1,0 +1,110 @@
+.song-list-container {
+    padding: 0;
+    /* Remove padding as tabs handle layout */
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Neon Tab Styling */
+::ng-deep .neon-tabs .mat-mdc-tab-labels {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-bottom: 2px solid var(--text-primary);
+}
+
+::ng-deep .neon-tabs .mat-mdc-tab-label {
+    color: var(--text-primary);
+    font-family: 'Impact', sans-serif;
+    letter-spacing: 1px;
+    font-size: 1.2em;
+    opacity: 0.7;
+}
+
+::ng-deep .neon-tabs .mat-mdc-tab-label-active {
+    color: var(--text-accent);
+    opacity: 1;
+    text-shadow: 0 0 5px var(--text-accent);
+}
+
+::ng-deep .neon-tabs .mat-mdc-tab-indicator .mdc-tab-indicator__content--underline {
+    border-color: var(--text-accent) !important;
+    border-top-width: 3px !important;
+}
+
+.tab-content {
+    padding: 20px;
+    height: 100%;
+    overflow-y: auto;
+}
+
+/* Filter Controls */
+.filter-controls {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Courier New', monospace;
+    color: var(--text-accent);
+}
+
+.retro-select {
+    background: transparent;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    padding: 5px;
+    font-family: 'Courier New', monospace;
+    text-transform: uppercase;
+}
+
+.retro-select:focus {
+    outline: none;
+    border-color: var(--text-accent);
+}
+
+/* Active Row Highlight */
+::ng-deep .neon-active-row {
+    background: rgba(0, 255, 255, 0.1) !important;
+}
+
+.retro-list-item {
+    color: var(--text-primary);
+    /* Tiffany Blue */
+    background: rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 4px;
+}
+
+.retro-list-item:hover {
+    background: var(--btn-highlight);
+    transform: translateX(4px);
+    border-left: 2px solid var(--text-accent);
+}
+
+.song-title {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--text-primary);
+    text-shadow: 0 0 2px var(--text-primary);
+}
+
+.song-artist {
+    font-family: 'Courier New', monospace;
+    color: var(--text-accent);
+    /* Hot Pink */
+    font-size: 0.8rem;
+    opacity: 0.8;
+}
+
+.fav-active {
+    color: var(--text-accent);
+    /* Hot Pink */
+    filter: drop-shadow(0 0 2px var(--text-accent));
+}
+
+mat-icon {
+    color: var(--text-primary);
+}

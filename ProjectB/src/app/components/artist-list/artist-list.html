@@ -1,0 +1,28 @@
+<div class="phonebook-container">
+    <div class="directory-header">
+        <h1>YELLOW PAGES</h1>
+        <span class="district">MUSIC DISTRICT // DIRECTORY 86</span>
+    </div>
+
+    <div class="directory-grid">
+        <div class="grid-header">
+            <span>NAME</span>
+            <span>GENRE</span>
+            <span>INFO</span>
+            <span>PAGE</span>
+        </div>
+
+        <div class="directory-item" *ngFor="let artist of artists$ | async" [routerLink]="['/artists', artist.id]">
+            <span class="col-name">{{artist.name | uppercase}}</span>
+            <span class="col-genre">{{(artist.bio ? 'N/A' : 'UNKNOWN')}}</span>
+            <!-- Placeholder calculation, will fix in TS/JSON logic if needed or just use static text style for now -->
+            <span class="col-bio">{{artist.bio | slice:0:50}}...</span>
+            <span class="col-page">P.{{artist.id | number:'2.0'}}</span>
+        </div>
+    </div>
+
+    <div class="directory-footer">
+        <span>* TOUCH ENTRY FOR DETAILS</span>
+        <span>INDEX: A-Z</span>
+    </div>
+</div>

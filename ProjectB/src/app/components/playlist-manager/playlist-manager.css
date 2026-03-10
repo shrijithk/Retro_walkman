@@ -1,0 +1,145 @@
+:host {
+    display: block;
+    height: 100%;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.collection-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.collection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--text-primary);
+}
+
+h2 {
+    font-family: 'Impact', sans-serif;
+    color: var(--text-primary);
+    text-shadow: 2px 2px 0 var(--text-accent);
+    letter-spacing: 2px;
+    margin: 0;
+    font-size: 2em;
+}
+
+/* Tape Stack Container */
+.tape-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    /* Stacked tight */
+    padding: 40px 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Individual Cassette Spine */
+.cassette-spine {
+    width: 100%;
+    height: 50px;
+    /* Spine height */
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 1;
+    margin-bottom: -5px;
+    /* Slight overlap */
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5));
+}
+
+.cassette-spine:hover {
+    transform: translateX(-20px) scale(1.02) !important;
+    /* Pop out to the left */
+    z-index: 100;
+    margin-bottom: 10px;
+    margin-top: 10px;
+}
+
+.spine-body {
+    width: 100%;
+    height: 100%;
+    background-color: var(--spine-color);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.spine-texture {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: linear-gradient(90deg,
+            rgba(0, 0, 0, 0.1) 0%,
+            rgba(255, 255, 255, 0.1) 5%,
+            rgba(0, 0, 0, 0.05) 10%,
+            transparent 100%);
+    pointer-events: none;
+}
+
+.spine-label {
+    background: #f0f0f0;
+    /* Paper label */
+    margin: 0 10px;
+    flex: 1;
+    height: 70%;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    font-family: 'Permanent Marker', 'Courier New', monospace;
+}
+
+.spine-text {
+    font-size: 1.2em;
+    color: #111;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transform: rotate(-0.5deg);
+    /* Handwritten feel */
+}
+
+.spine-brand {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 0.6em;
+    color: #666;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border: 1px solid #999;
+    padding: 1px 4px;
+    border-radius: 2px;
+    text-transform: uppercase;
+}
+
+/* 3D Side (Top of the tape case visible when stacked) */
+.spine-side {
+    position: absolute;
+    top: -4px;
+    left: 4px;
+    right: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 4px 4px 0 0;
+    z-index: -1;
+}
+
+/* Dark theme overrides if necessary */
+:host-context(body.theme-dark) .spine-label {
+    /* Keep white paper label usually, but maybe dim it slightly? 
+       Actually, contrast is good. */
+    filter: sepia(0.2);
+}

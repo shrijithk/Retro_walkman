@@ -1,0 +1,205 @@
+{
+    "songs": [
+        {
+            "id": 1,
+            "title": "Heart-Shaped Box",
+            "artist": "Nirvana",
+            "album": "In Utero",
+            "duration": "4:41",
+            "genre": "Grunge",
+            "coverArt": "assets/images/in_utero.jpg",
+            "url": "assets/audio/heart_shaped_box.mp3"
+        },
+        {
+            "id": 2,
+            "title": "About a Girl",
+            "artist": "Nirvana",
+            "album": "Bleach",
+            "duration": "2:48",
+            "genre": "Grunge",
+            "coverArt": "assets/images/bleach.jpg",
+            "url": "assets/audio/about_a_girl.mp3"
+        },
+        {
+            "id": 3,
+            "title": "Alive",
+            "artist": "Pearl Jam",
+            "album": "Ten",
+            "duration": "5:40",
+            "genre": "Grunge",
+            "coverArt": "assets/images/ten.jpg",
+            "url": "assets/audio/alive.mp3"
+        },
+        {
+            "id": 4,
+            "title": "Cherub Rock",
+            "artist": "Smashing Pumpkins",
+            "album": "Siamese Dream",
+            "duration": "4:58",
+            "genre": "Alt Rock",
+            "coverArt": "assets/images/siamese_dream.jpg",
+            "url": "assets/audio/cherub_rock.mp3"
+        },
+        {
+            "id": 5,
+            "title": "Siva",
+            "artist": "Smashing Pumpkins",
+            "album": "Gish",
+            "duration": "4:20",
+            "genre": "Alt Rock",
+            "coverArt": "assets/images/gish.jpg",
+            "url": "assets/audio/siva.mp3"
+        },
+        {
+            "id": 6,
+            "title": "Plush",
+            "artist": "Stone Temple Pilots",
+            "album": "Core",
+            "duration": "5:14",
+            "genre": "Grunge",
+            "coverArt": "assets/images/core.jpg",
+            "url": "assets/audio/plush.mp3"
+        },
+        {
+            "id": 7,
+            "title": "Lightning Crashes",
+            "artist": "Live",
+            "album": "Throwing Copper",
+            "duration": "5:25",
+            "genre": "Alt Rock",
+            "coverArt": "assets/images/throwing_copper.jpg",
+            "url": "assets/audio/lightning_crashes.mp3"
+        },
+        {
+            "id": 8,
+            "title": "Bad as They Seem",
+            "artist": "Hayden",
+            "album": "Everything I Long For",
+            "duration": "3:24",
+            "genre": "Indie Folk",
+            "coverArt": "assets/images/hayden.jpg",
+            "url": "assets/audio/bad_as_they_seem.mp3"
+        }
+    ],
+    "artists": [
+        {
+            "id": 1,
+            "name": "Nirvana",
+            "bio": "Defining the grunge era, Nirvana combined punk aesthetics with pop melodies, led by Kurt Cobain's raw songwriting.",
+            "topTracks": [
+                1,
+                2
+            ],
+            "spotifyUrl": "https://open.spotify.com/artist/6olE6TJLqED3rqOMS0mCpI",
+            "image": "assets/artists/nirvana.jpg"
+        },
+        {
+            "id": 2,
+            "name": "Pearl Jam",
+            "bio": "Seattle titans known for Eddie Vedder's baritone vocals and their longevity in the rock scene.",
+            "topTracks": [
+                3
+            ],
+            "spotifyUrl": "https://open.spotify.com/artist/1w5Kfo2jwwIPruYS2UWh56",
+            "image": "assets/artists/pearl_jam.jpg"
+        },
+        {
+            "id": 3,
+            "name": "Smashing Pumpkins",
+            "bio": "Blending dream pop, heavy metal, and psychedelia, Billy Corgan's band created a wall of sound that defined the 90s.",
+            "topTracks": [
+                4,
+                5
+            ],
+            "spotifyUrl": "https://open.spotify.com/artist/4Z8W4fKeB5YxbusRsdQVPb",
+            "image": "assets/artists/pumpkins.jpg"
+        },
+        {
+            "id": 4,
+            "name": "Stone Temple Pilots",
+            "bio": "Hard rock stalwarts who evolved from grunge to psychedelia, fronted by the charismatic Scott Weiland.",
+            "topTracks": [
+                6
+            ],
+            "spotifyUrl": "https://open.spotify.com/artist/2UazJI6WkLqA31Z4l4Lz9w",
+            "image": "assets/artists/stp.jpg"
+        },
+        {
+            "id": 5,
+            "name": "Live",
+            "bio": "Post-grunge spiritual seekers known for anthemic hits and intense live performances.",
+            "topTracks": [
+                7
+            ],
+            "spotifyUrl": "https://open.spotify.com/artist/2DaxqgrOhkeH0fpeiQq2f4",
+            "image": "assets/artists/live.jpg"
+        },
+        {
+            "id": 6,
+            "name": "Hayden",
+            "bio": "Canadian singer-songwriter creating intimate, lo-fi indie folk with a distinctively deep voice.",
+            "topTracks": [
+                8
+            ],
+            "spotifyUrl": "https://open.spotify.com/artist/2wM2r9K4w1G4j6x8y2u0q1",
+            "image": "assets/artists/hayden.jpg"
+        }
+    ],
+    "playlists": [
+        {
+            "id": 1,
+            "name": "Grunge Essentials",
+            "description": "Flannel shirts and distorted guitars.",
+            "songIds": [
+                1,
+                3,
+                6
+            ],
+            "color": "#8B0000",
+            "texture": "paper"
+        },
+        {
+            "id": 2,
+            "name": "Alt Rock Anthems",
+            "description": "Ethereal noise and big hooks.",
+            "songIds": [
+                4,
+                5,
+                7
+            ],
+            "color": "#FF8C00",
+            "texture": "glossy"
+        },
+        {
+            "id": 3,
+            "name": "Lo-Fi Moods",
+            "description": "Quiet moments for a rainy day.",
+            "songIds": [
+                2,
+                8
+            ],
+            "color": "#708090",
+            "texture": "plastic"
+        },
+        {
+            "id": 4,
+            "name": "In Utero",
+            "description": "Nirvana - In Utero Full Tape",
+            "songIds": [
+                1
+            ],
+            "color": "#F0E68C",
+            "texture": "paper"
+        },
+        {
+            "id": 5,
+            "name": "Siamese Dream",
+            "description": "Smashing Pumpkins - Siamese Dream",
+            "songIds": [
+                4
+            ],
+            "color": "#FF4500",
+            "texture": "glossy"
+        }
+    ]
+}

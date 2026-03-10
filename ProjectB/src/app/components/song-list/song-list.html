@@ -1,0 +1,36 @@
+<div class="song-list-container">
+    <mat-tab-group animationDuration="0ms" class="neon-tabs">
+        <mat-tab label="CASSETTES">
+            <div class="tab-content">
+                <app-playlist-manager></app-playlist-manager>
+            </div>
+        </mat-tab>
+        <mat-tab label="TRACKS">
+            <div class="tab-content">
+                <div class="filter-controls">
+                    <label>FILTER_MODE:</label>
+                    <select [(ngModel)]="selectedGenre" class="retro-select">
+                        <option *ngFor="let genre of genres" [value]="genre">{{genre | uppercase}}</option>
+                    </select>
+                </div>
+                <mat-list>
+                    <mat-list-item *ngFor="let song of songs | genreFilter:selectedGenre" (click)="play(song)"
+                        class="retro-list-item"
+                        [appHighlightLine]="(audioService.currentSong$ | async)?.id === song.id">
+                        <mat-icon matListItemIcon>audiotrack</mat-icon>
+                        <div matListItemTitle class="song-title">{{song.title}}</div>
+                        <div matListItemLine class="song-artist">{{song.artist}}</div>
+                        <button mat-icon-button matListItemMeta (click)="openDetails(song, $event)">
+                            <mat-icon>info</mat-icon>
+                        </button>
+                        <button mat-icon-button matListItemMeta (click)="toggleFav(song.id, $event)">
+                            <mat-icon [class.fav-active]="userService.isFavorite(song.id)">
+                                {{userService.isFavorite(song.id) ? 'favorite' : 'favorite_border'}}
+                            </mat-icon>
+                        </button>
+                    </mat-list-item>
+                </mat-list>
+            </div>
+        </mat-tab>
+    </mat-tab-group>
+</div>

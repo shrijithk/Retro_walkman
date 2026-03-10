@@ -1,0 +1,48 @@
+<div class="artist-directory-entry" *ngIf="artist$ | async as artist">
+    <div class="entry-header">
+        <div class="entry-meta">
+            <span class="meta-label">CLASSIFIED AD // MUSIC.86</span>
+            <span class="meta-date">EST. 1980-20XX</span>
+        </div>
+        <button mat-icon-button class="close-btn" routerLink="/artists">
+            <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <div class="entry-content">
+        <div class="entry-left">
+            <div class="portrait-frame">
+                <img [src]="artist.image" alt="Artist Portrait" class="artist-portrait">
+                <div class="portrait-overlay"></div>
+            </div>
+            <a *ngIf="artist.spotifyUrl" [href]="artist.spotifyUrl" target="_blank" class="scan-link">
+                <mat-icon>qr_code_2</mat-icon> ACCESS DATABANK
+            </a>
+        </div>
+
+        <div class="entry-right">
+            <h1 class="entry-title">{{artist.name | uppercase}}</h1>
+            <div class="dashed-divider"></div>
+
+            <div class="entry-bio">
+                <span class="bio-label">BIO_DATA:</span>
+                <p>{{artist.bio}}</p>
+            </div>
+
+            <div class="top-hits">
+                <h3>// TOP_HITS_INDEX</h3>
+                <div class="hit-list">
+                    <div class="hit-item" *ngFor="let song of topTracks$ | async" (click)="play(song)">
+                        <mat-icon class="play-icon">play_arrow</mat-icon>
+                        <span class="track-info">{{song.title}} <span class="dimmed">({{song.album}})</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="entry-footer">
+        <span>PAGE.{{artist.id | number:'2.0'}}</span>
+        <span>COPYRIGHT LINV86 SYSTEMS</span>
+    </div>
+</div>

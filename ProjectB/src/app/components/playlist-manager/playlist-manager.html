@@ -1,0 +1,40 @@
+<div class="collection-container">
+    <div class="collection-header">
+        <h2>TAPE COLLECTION</h2>
+        <button mat-mini-fab color="primary" (click)="showForm = !showForm" matTooltip="New Tape">
+            <mat-icon>add</mat-icon>
+        </button>
+    </div>
+
+    <div class="new-tape-form" *ngIf="showForm">
+        <form [formGroup]="playlistForm" (ngSubmit)="createPlaylist()">
+            <mat-form-field appearance="fill" class="full-width">
+                <mat-label>TAPE LABEL</mat-label>
+                <input matInput formControlName="name">
+            </mat-form-field>
+            <mat-form-field appearance="fill" class="full-width">
+                <mat-label>NOTES</mat-label>
+                <textarea matInput formControlName="description"></textarea>
+            </mat-form-field>
+            <button mat-raised-button color="accent" type="submit" [disabled]="!playlistForm.valid">RECORD</button>
+        </form>
+    </div>
+
+    <div class="tape-stack">
+        <div class="cassette-spine" *ngFor="let playlist of playlists; let i = index" (click)="openPlaylist(playlist)"
+            [style.--spine-color]="playlist.color || '#333'"
+            [style.transform]="'rotate(' + (i % 2 === 0 ? '-1deg' : '1deg') + ')'"> <!-- Organic stack feel -->
+
+            <div class="spine-body">
+                <div class="spine-texture"></div>
+                <div class="spine-label">
+                    <span class="spine-text">{{ playlist.name }}</span>
+                    <span class="spine-brand">LINV86 // {{ playlist.texture | uppercase | slice:0:3 }}</span>
+                </div>
+            </div>
+
+            <!-- Side details for 3D effect -->
+            <div class="spine-side"></div>
+        </div>
+    </div>
+</div>

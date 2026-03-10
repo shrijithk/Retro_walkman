@@ -1,0 +1,24 @@
+<div class="walkman-body">
+  <!-- Desktop Layout: Left Panel (Screen) / Right Panel (Controls) -->
+
+  <!-- Left Panel: The Display/Content -->
+  <div class="deck-left-panel">
+    <div class="walkman-top-display">
+      <h1 class="brand-logo">LINV<span class="model-num">86</span></h1>
+      <app-navbar></app-navbar>
+    </div>
+
+    <div class="lcd-screen-container">
+      <div class="lcd-glass">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Panel: Controls & Deck -->
+  <div class="deck-right-panel">
+    <div class="mechanical-controls">
+      <app-song-player></app-song-player>
+    </div>
+  </div>
+</div>

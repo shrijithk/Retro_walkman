@@ -1,0 +1,59 @@
+<div class="player-interface">
+    <div class="cassette-label" *ngIf="currentSong">
+        <!-- Mechanical Reels -->
+        <div class="reels-container">
+            <div class="reel left" [class.spinning]="isPlaying">
+                <div class="reel-spokes"></div>
+            </div>
+            <div class="tape-window">
+                <app-visualizer></app-visualizer>
+            </div>
+            <div class="reel right" [class.spinning]="isPlaying">
+                <div class="reel-spokes"></div>
+            </div>
+        </div>
+
+        <div class="song-info">
+            <span class="label-text">MIX TAPE</span>
+            <span class="track-name">{{currentSong.title}}</span>
+        </div>
+
+        <div class="side-a-mark">A</div>
+        <div class="artist-info">{{currentSong.artist}}</div>
+    </div>
+    <div class="cassette-label empty" *ngIf="!currentSong">
+        INSERT CASSETTE
+    </div>
+
+    <div class="progress-section">
+        <span class="time">{{formatTime(currentTime)}}</span>
+        <app-retro-slider class="seek-bar" [min]="0" [max]="duration || 100" [step]="1" [ngModel]="currentTime"
+            (ngModelChange)="onSeekInput($event)">
+        </app-retro-slider>
+        <span class="time">{{formatTime(duration)}}</span>
+    </div>
+
+    <div class="controls-row">
+        <button mat-fab extended class="tactile-btn prev" disabled>
+            <mat-icon>fast_rewind</mat-icon>
+        </button>
+
+        <button mat-fab extended class="tactile-btn play-btn" (click)="togglePlay()">
+            <mat-icon>{{ isPlaying ? 'pause' : 'play_arrow' }}</mat-icon>
+        </button>
+
+        <button mat-fab extended class="tactile-btn next" disabled>
+            <mat-icon>fast_forward</mat-icon>
+        </button>
+    </div>
+
+    <div class="volume-control">
+        <app-retro-slider class="volume-slider" [min]="0" [max]="1" [step]="0.05" [ngModel]="volume"
+            (ngModelChange)="onVolumeInput($event)">
+        </app-retro-slider>
+        <div class="volume-labels">
+            <span>LOW</span>
+            <span>HIGH</span>
+        </div>
+    </div>
+</div>
